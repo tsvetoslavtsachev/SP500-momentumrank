@@ -276,6 +276,7 @@ def process_ticker(info, prices, volumes, market_cap, avg_volume):
     dd = calc_drawdown(prices)
 
     price = round(float(prices.iloc[-1]), 2)
+    price_date = pd.Timestamp(prices.index[-1]).strftime("%Y-%m-%d")   # ПРОЛЕТР6
     day_chg = round((prices.iloc[-1] / prices.iloc[-2] - 1) * 100, 2) if len(prices) >= 2 else 0.0
 
     p52 = prices.iloc[-252:] if len(prices) >= 252 else prices
@@ -296,6 +297,7 @@ def process_ticker(info, prices, volumes, market_cap, avg_volume):
         "name": info["name"],
         "sector": info["sector"],
         "price": price,
+        "priceDate": price_date,
         "marketCap": market_cap,
         "return12m": r12m,
         "return6m": r6m,
@@ -313,6 +315,26 @@ def process_ticker(info, prices, volumes, market_cap, avg_volume):
         "weight": 0.0,
         "stale": False,
         "dataQuality": data_quality,
+    }
+
+
+# ── ПРОЛЕТР6: денят на цената ─────────────────────────────────────────────────
+def price_dates_meta(results):
+    """The day the prices are from (26.11.2026, реш. Ц.). Each record carries its own
+    `priceDate` (its last bar); a stale record keeps the day of the record it copies.
+    `price_as_of` is the latest day among the FRESH records, `price_as_of_count` how many
+    fresh records are on it, `price_dates` the count per day over all records (a name
+    behind the rest is then visible, not silent). `updated` stays the run time."""
+    fresh = [r.get("priceDate") for r in results if not r.get("stale") and r.get("priceDate")]
+    allp = [r.get("priceDate") or "unknown" for r in results]
+    as_of = max(fresh) if fresh else None
+    counts = {}
+    for d in allp:
+        counts[d] = counts.get(d, 0) + 1
+    return {
+        "price_as_of": as_of,
+        "price_as_of_count": sum(1 for d in fresh if d == as_of),
+        "price_dates": dict(sorted(counts.items())),
     }
 
 
@@ -578,6 +600,7 @@ def main():
         "stale": False,
         "warnings": [],
     }
+    meta.update(price_dates_meta(results))
 
     if fresh_rate < MIN_FRESH_RATE:
         warn = (
