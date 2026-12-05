@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 17:20 UTC",
+  "updated": "2026-12-05 22:00 UTC",
   "count": 502,
   "fresh_count": 502,
   "stale_count": 0,
@@ -12,11 +12,10 @@
   "total_rate": 0.998,
   "stale": false,
   "warnings": [],
-  "price_as_of": "2026-12-03",
-  "price_as_of_count": 1,
+  "price_as_of": "2026-12-04",
+  "price_as_of_count": 501,
   "price_dates": {
     "2026-12-01": 1,
-    "2026-12-02": 500,
-    "2026-12-03": 1
+    "2026-12-04": 501
   }
 }
