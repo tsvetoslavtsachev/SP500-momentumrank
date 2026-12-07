@@ -14,7 +14,6 @@
     "ADSK": "base",
     "AEE": "base",
     "AEP": "base",
-    "AES": "base",
     "AFL": "base",
     "AIG": "base",
     "AIZ": "base",
@@ -390,6 +389,7 @@
     "REGN": "base",
     "RF": "base",
     "RJF": "base",
+    "RKT": "fetch",
     "RL": "base",
     "RMD": "base",
     "ROK": "base",
@@ -407,6 +407,7 @@
     "SKYD": "base",
     "SLB": "base",
     "SMCI": "base",
+    "SN": "fetch",
     "SNA": "base",
     "SNDK": "base",
     "SNPS": "base",
@@ -429,7 +430,6 @@
     "T": "base",
     "TDG": "base",
     "TDY": "base",
-    "TECH": "base",
     "TEL": "base",
     "TER": "base",
     "TFC": "base",
@@ -507,7 +507,7 @@
   "summary": {
     "expected": 503,
     "covered": 503,
-    "base": 503,
-    "fetch": 0
+    "base": 501,
+    "fetch": 2
   }
 }
