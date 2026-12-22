@@ -407,7 +407,7 @@
     "SKYD": "base",
     "SLB": "base",
     "SMCI": "base",
-    "SN": "fetch",
+    "SN": "missing",
     "SNA": "base",
     "SNDK": "base",
     "SNPS": "base",
