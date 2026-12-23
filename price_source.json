@@ -40,7 +40,6 @@
     "APO": "base",
     "APP": "base",
     "APTV": "base",
-    "ARE": "base",
     "ARES": "base",
     "ATO": "base",
     "AVGO": "base",
@@ -282,6 +281,7 @@
     "LITE": "base",
     "LLY": "base",
     "LMT": "base",
+    "LNG": "fetch",
     "LNT": "base",
     "LOW": "base",
     "LRCX": "base",
@@ -308,7 +308,6 @@
     "MMM": "base",
     "MNST": "base",
     "MO": "base",
-    "MOS": "base",
     "MPC": "base",
     "MPWR": "base",
     "MRK": "base",
@@ -392,6 +391,7 @@
     "RKT": "fetch",
     "RL": "base",
     "RMD": "base",
+    "ROIV": "fetch",
     "ROK": "base",
     "ROL": "base",
     "ROP": "base",
@@ -407,7 +407,7 @@
     "SKYD": "base",
     "SLB": "base",
     "SMCI": "base",
-    "SN": "missing",
+    "SN": "fetch",
     "SNA": "base",
     "SNDK": "base",
     "SNPS": "base",
@@ -507,7 +507,7 @@
   "summary": {
     "expected": 503,
     "covered": 503,
-    "base": 501,
-    "fetch": 2
+    "base": 499,
+    "fetch": 4
   }
 }
